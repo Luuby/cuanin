@@ -1,0 +1,47 @@
+# Implementation Plan - Cuanin Platform
+
+Cuanin is a digital waste bank platform that enables users to book waste collection, earn balance, and withdraw it. The system supports 4 roles: User (Nasabah), Petugas Lapangan, Admin, and Mitra Industri.
+
+## Proposed Changes
+
+### Database & Models
+- Modify `users` table to include `no_hp`, `alamat`, and `role`.
+- [NEW] Migration for `jenis_sampah` (Waste types and prices).
+- [NEW] Migration for `penjemputan` (Pickup requests).
+- [NEW] Migration for `transaksi_sampah` (Waste ledger).
+- [NEW] Migration for `saldo` (User balances).
+- [NEW] Migration for `penarikan_saldo` (Withdrawal requests).
+- [NEW] Migration for `mitra` (Partner companies).
+- Define Eloquent models and relationships for all new tables.
+
+### Authentication & Authorization
+- Update `User` model with `role` enum.
+- Implement `RoleMiddleware` to restrict access based on user roles.
+- Configure Breeze-based authentication to redirect users to their respective dashboards.
+
+### User Roles & Dashboards
+- **User (Nasabah)**: Booking form, balance widget, withdrawal request form.
+- **Petugas Lapangan**: Pickup manifest list, actual weight input form.
+- **Admin**: Dashboard analytics, price management, transaction verification, withdrawal approval (with file upload).
+- **Mitra Industri**: Stock visibility and B2B ordering.
+
+### UI/UX
+- Use Tailwind CSS and Alpine.js (already present) to build a responsive, modern interface.
+- Implement glassmorphism and smooth transitions as per PRD requirements.
+- Ensure mobile-friendly views for Users and Petugas.
+
+## Verification Plan
+
+### Automated Tests
+- Run `php artisan test` to ensure existing auth still works.
+- Create feature tests for:
+    - Multi-role login and redirection.
+    - Waste collection booking and weight input.
+    - Balance calculation and withdrawal flow (including file upload).
+
+### Manual Verification
+- **User Flow**: Register -> Book Pickup -> See "Menunggu".
+- **Petugas Flow**: Login -> See Manifest -> Input Weight -> Submit.
+- **Admin Flow**: Login -> Verify Transaction -> User Balance increases.
+  - User requests withdrawal -> Admin uploads screenshot -> Status "Selesai".
+- **Mitra Flow**: Login -> View stock levels.
