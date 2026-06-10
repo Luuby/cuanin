@@ -70,7 +70,7 @@ class User extends Authenticatable
         return $this->hasOne(Saldo::class, 'id_user');
     }
 
-    public function penarikan()
+    public function penarikanSaldo()
     {
         return $this->hasMany(PenarikanSaldo::class, 'id_user');
     }
@@ -78,5 +78,15 @@ class User extends Authenticatable
     public function mitra()
     {
         return $this->hasOne(Mitra::class, 'id_user');
+    }
+
+    /**
+     * Get the first name of the user.
+     *
+     * @return string
+     */
+    public function getFirstName()
+    {
+        return explode(' ', $this->name)[0];
     }
 }

@@ -16,14 +16,13 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
+            UserSeeder::class,
             JenisSampahSeeder::class,
-        ]);
-
-        User::factory()->create([
-            'name' => 'Admin Cuanin',
-            'email' => 'admin@cuanin.com',
-            'password' => bcrypt('password'),
-            'role' => 'Admin',
+            MitraSeeder::class,
+            PenjemputanSeeder::class,
+            SaldoSeeder::class,
+            TransaksiSampahSeeder::class,
+            MitraOrderSeeder::class,
         ]);
     }
 }

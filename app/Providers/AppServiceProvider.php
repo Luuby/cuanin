@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\URL; // <-- 1. PASTIKAN BARIS INI ADA DI ATAS
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +20,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // 2. TAMBAHKAN BARIS INI DI DALAM BOOT
+        if (str_contains(request()->url(), 'ngrok-free.dev')) {
+            URL::forceScheme('https');
+        }
     }
 }

@@ -14,8 +14,15 @@ class ProfileController extends Controller
     /**
      * Display the user's profile form.
      */
-    public function edit(Request $request): View
+    public function edit(Request $request)
     {
+        $role = strtolower(trim($request->user()->role));
+        if ($role === 'user') {
+            return redirect()->route('user.profile');
+        } elseif ($role === 'petugas') {
+            return redirect()->route('petugas.profile');
+        }
+
         return view('profile.edit', [
             'user' => $request->user(),
         ]);

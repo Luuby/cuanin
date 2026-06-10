@@ -1,93 +1,96 @@
 <x-guest-layout>
     <!-- Header -->
-    <div class="mb-8">
-        <div class="w-12 h-12 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center text-xl mb-4 shadow-md">
+    <div class="mb-10">
+        <div class="w-14 h-14 bg-gradient-to-br from-green-500 to-emerald-600 text-white rounded-2xl flex items-center justify-center text-2xl mb-5 shadow-lg shadow-green-200">
             <i class="fas fa-user-plus"></i>
         </div>
-        <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Form Pendaftaran Nasabah</h1>
-        <p class="text-sm text-slate-500 mt-1">Dapatkan rekening tabungan ramah ekologis instan gratis hari ini.</p>
+        <h1 class="text-3xl font-black text-slate-900 tracking-tight">Daftar Nasabah</h1>
+        <p class="text-xs font-bold text-slate-400 mt-2 uppercase tracking-widest">Buka Tabungan Ramah Ekologis Gratis</p>
     </div>
 
-    <form method="POST" action="{{ route('register') }}" class="space-y-5">
+    <form method="POST" action="{{ route('register') }}" class="space-y-6">
         @csrf
 
         <!-- Nama Lengkap -->
-        <div>
-            <label for="name" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Nama Lengkap</label>
-            <div class="relative">
-                <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 pointer-events-none">
+        <div class="space-y-2">
+            <label for="name" class="block text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Nama Lengkap</label>
+            <div class="relative group">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400 group-focus-within:text-green-500 transition-colors pointer-events-none">
                     <i class="fas fa-user text-sm"></i>
                 </span>
                 <input id="name" type="text" name="name" value="{{ old('name') }}" required autofocus autocomplete="name"
-                    placeholder="Masukkan nama lengkap"
-                    class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent font-medium transition-all @error('name') border-red-400 bg-red-50 @enderror">
+                    placeholder="Contoh: Ahmad Fauzi"
+                    class="w-full pl-11 pr-4 py-4 bg-slate-50/50 border border-slate-100 rounded-2xl text-sm focus:outline-none focus:ring-4 focus:ring-green-500/10 focus:border-green-500/50 focus:bg-white font-bold transition-all @error('name') border-red-400 bg-red-50 @enderror">
             </div>
-            <x-input-error :messages="$errors->get('name')" class="mt-1.5" />
+            <x-input-error :messages="$errors->get('name')" class="mt-1" />
         </div>
 
         <!-- Email -->
-        <div>
-            <label for="email" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Alamat Email</label>
-            <div class="relative">
-                <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 pointer-events-none">
+        <div class="space-y-2">
+            <label for="email" class="block text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Alamat Email</label>
+            <div class="relative group">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400 group-focus-within:text-green-500 transition-colors pointer-events-none">
                     <i class="fas fa-envelope text-sm"></i>
                 </span>
                 <input id="email" type="email" name="email" value="{{ old('email') }}" required autocomplete="username"
-                    placeholder="ahmad@gmail.com"
-                    class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent font-medium transition-all @error('email') border-red-400 bg-red-50 @enderror">
+                    placeholder="nama@email.com"
+                    class="w-full pl-11 pr-4 py-4 bg-slate-50/50 border border-slate-100 rounded-2xl text-sm focus:outline-none focus:ring-4 focus:ring-green-500/10 focus:border-green-500/50 focus:bg-white font-bold transition-all @error('email') border-red-400 bg-red-50 @enderror">
             </div>
-            <x-input-error :messages="$errors->get('email')" class="mt-1.5" />
+            <x-input-error :messages="$errors->get('email')" class="mt-1" />
         </div>
 
-        <!-- Password & Konfirmasi (2 kolom) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-                <label for="password" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Kata Sandi</label>
-                <div class="relative">
-                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 pointer-events-none">
+        <!-- Password & Konfirmasi (Responsive Grid) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            <div class="space-y-2">
+                <label for="password" class="block text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Kata Sandi</label>
+                <div class="relative group">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-300 group-focus-within:text-emerald-500 transition-colors pointer-events-none">
                         <i class="fas fa-lock text-sm"></i>
                     </span>
                     <input id="password" type="password" name="password" required autocomplete="new-password"
-                        placeholder="Min. 8 karakter"
-                        class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent font-medium transition-all @error('password') border-red-400 bg-red-50 @enderror">
+                        placeholder="Min. 8 kar."
+                        class="w-full pl-11 pr-4 py-4 bg-slate-50/50 border border-slate-100 rounded-2xl text-sm focus:outline-none focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500/50 focus:bg-white font-bold transition-all @error('password') border-red-400 bg-red-50 @enderror">
                 </div>
-                <x-input-error :messages="$errors->get('password')" class="mt-1.5" />
+                <x-input-error :messages="$errors->get('password')" class="mt-1" />
             </div>
-            <div>
-                <label for="password_confirmation" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Ulangi Sandi</label>
-                <div class="relative">
-                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 pointer-events-none">
+            <div class="space-y-2">
+                <label for="password_confirmation" class="block text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Ulangi Sandi</label>
+                <div class="relative group">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-300 group-focus-within:text-emerald-500 transition-colors pointer-events-none">
                         <i class="fas fa-shield-alt text-sm"></i>
                     </span>
                     <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password"
-                        placeholder="Ulangi kata sandi"
-                        class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent font-medium transition-all @error('password_confirmation') border-red-400 bg-red-50 @enderror">
+                        placeholder="Ulangi"
+                        class="w-full pl-11 pr-4 py-4 bg-slate-50/50 border border-slate-100 rounded-2xl text-sm focus:outline-none focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500/50 focus:bg-white font-bold transition-all @error('password_confirmation') border-red-400 bg-red-50 @enderror">
                 </div>
-                <x-input-error :messages="$errors->get('password_confirmation')" class="mt-1.5" />
+                <x-input-error :messages="$errors->get('password_confirmation')" class="mt-1" />
             </div>
         </div>
 
         <!-- Syarat & Ketentuan -->
-        <div class="flex items-start gap-2.5 pt-1">
-            <input type="checkbox" id="terms" required
-                class="w-4 h-4 rounded border-slate-300 text-green-600 focus:ring-green-500 mt-0.5 cursor-pointer flex-shrink-0">
-            <label for="terms" class="text-xs text-slate-500 font-semibold leading-relaxed cursor-pointer">
-                Saya menyetujui semua <span class="text-green-600 font-bold">Ketentuan & Syarat Berlaku</span> pada platform Cuanin Bank Sampah Digital.
+        <div class="flex items-start gap-3 pt-2 ml-1">
+            <div class="relative flex items-center mt-0.5">
+                <input type="checkbox" id="terms" required
+                    class="w-5 h-5 rounded-lg border-slate-200 text-emerald-600 focus:ring-emerald-500/20 cursor-pointer transition-all">
+            </div>
+            <label for="terms" class="text-[10px] sm:text-[11px] text-slate-500 font-bold leading-relaxed cursor-pointer select-none">
+                Saya menyetujui semua <span class="text-emerald-600 font-black">Ketentuan & Syarat Berlaku</span> pada platform Cuanin.
             </label>
         </div>
 
         <!-- Submit -->
         <button type="submit"
-            class="w-full bg-green-600 hover:bg-green-700 active:bg-green-800 text-white font-extrabold py-3.5 rounded-xl transition-all shadow-lg shadow-green-600/10 text-sm flex items-center justify-center gap-2">
-            <i class="fas fa-user-plus"></i>
-            Selesaikan Pendaftaran
+            class="w-full bg-slate-900 hover:bg-black text-white font-black py-4 rounded-2xl transition-all shadow-xl shadow-slate-200 active:scale-[0.98] flex items-center justify-center gap-3 uppercase tracking-[0.2em] text-[10px] sm:text-xs">
+            Selesaikan Pendaftaran <i class="fas fa-check-circle text-[10px]"></i>
         </button>
     </form>
 
-    <div class="mt-6 text-center text-sm font-semibold text-slate-400">
-        Sudah memiliki akun?
-        <a href="{{ route('login') }}" class="text-green-600 hover:text-green-700 font-bold ml-1 transition-colors">
-            Masuk Sekarang
-        </a>
+    <div class="mt-10 pt-8 border-t border-slate-100 text-center">
+        <p class="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+            Sudah memiliki akun? 
+            <a href="{{ route('login') }}" class="text-emerald-600 hover:text-emerald-700 font-black ml-1.5 transition-all">
+                Masuk Sekarang
+            </a>
+        </p>
     </div>
 </x-guest-layout>

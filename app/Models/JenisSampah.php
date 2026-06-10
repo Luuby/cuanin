@@ -8,7 +8,7 @@ class JenisSampah extends Model
 {
     protected $table = 'jenis_sampah';
     protected $primaryKey = 'id_sampah';
-    protected $fillable = ['nama_sampah', 'harga_per_kg', 'kategori'];
+    protected $fillable = ['nama_sampah', 'harga_per_kg', 'kategori', 'stok'];
 
     public function transaksi()
     {

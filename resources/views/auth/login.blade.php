@@ -1,77 +1,80 @@
 <x-guest-layout>
     <!-- Header -->
-    <div class="mb-8">
-        <div class="w-12 h-12 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center text-xl mb-4 shadow-md">
+    <div class="mb-10">
+        <div class="w-14 h-14 bg-gradient-to-br from-green-500 to-emerald-600 text-white rounded-2xl flex items-center justify-center text-2xl mb-5 shadow-lg shadow-green-200">
             <i class="fas fa-sign-in-alt"></i>
         </div>
-        <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Masuk Akun Cuanin</h1>
-        <p class="text-sm text-slate-500 mt-1">Lanjutkan pengelolaan sampah & pantau tabungan Anda.</p>
+        <h1 class="text-3xl font-black text-slate-900 tracking-tight">Selamat Datang</h1>
+        <p class="text-xs font-bold text-slate-400 mt-2 uppercase tracking-widest">Akses Akun Digital Bank Sampah</p>
     </div>
 
     <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+    <x-auth-session-status class="mb-6" :status="session('status')" />
 
-    <form method="POST" action="{{ route('login') }}" class="space-y-5">
+    <form method="POST" action="{{ route('login') }}" class="space-y-6">
         @csrf
 
         <!-- Email -->
-        <div>
-            <label for="email" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Email / No Handphone</label>
-            <div class="relative">
-                <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 pointer-events-none">
+        <div class="space-y-2">
+            <label for="email" class="block text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Email / No Handphone</label>
+            <div class="relative group">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-300 group-focus-within:text-emerald-500 transition-colors pointer-events-none">
                     <i class="fas fa-envelope text-sm"></i>
                 </span>
                 <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username"
-                    placeholder="Contoh: ahmad@gmail.com"
-                    class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent font-medium transition-all @error('email') border-red-400 bg-red-50 @enderror">
+                    placeholder="nama@email.com"
+                    class="w-full pl-11 pr-4 py-4 bg-slate-50/50 border border-slate-100 rounded-2xl text-sm focus:outline-none focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500/50 focus:bg-white font-bold transition-all @error('email') border-red-400 bg-red-50 @enderror">
             </div>
-            <x-input-error :messages="$errors->get('email')" class="mt-1.5" />
+            <x-input-error :messages="$errors->get('email')" class="mt-1" />
         </div>
 
         <!-- Password -->
-        <div>
-            <div class="flex items-center justify-between mb-1.5">
-                <label for="password" class="block text-xs font-bold uppercase tracking-wider text-slate-400">Kata Sandi</label>
+        <div class="space-y-2">
+            <div class="flex items-center justify-between ml-1">
+                <label for="password" class="block text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Kata Sandi</label>
                 @if (Route::has('password.request'))
-                    <a href="{{ route('password.request') }}" class="text-xs text-green-600 hover:text-green-700 font-bold transition-colors">
-                        Lupa Sandi?
+                    <a href="{{ route('password.request') }}" class="text-[10px] text-emerald-600 hover:text-emerald-700 font-black uppercase tracking-widest transition-colors">
+                        Lupa?
                     </a>
                 @endif
             </div>
-            <div class="relative">
-                <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 pointer-events-none">
+            <div class="relative group">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-300 group-focus-within:text-emerald-500 transition-colors pointer-events-none">
                     <i class="fas fa-lock text-sm"></i>
                 </span>
                 <input id="password" type="password" name="password" required autocomplete="current-password"
-                    placeholder="Masukkan password"
-                    class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent font-medium transition-all @error('password') border-red-400 bg-red-50 @enderror">
+                    placeholder="••••••••"
+                    class="w-full pl-11 pr-4 py-4 bg-slate-50/50 border border-slate-100 rounded-2xl text-sm focus:outline-none focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500/50 focus:bg-white font-bold transition-all @error('password') border-red-400 bg-red-50 @enderror">
             </div>
-            <x-input-error :messages="$errors->get('password')" class="mt-1.5" />
+            <x-input-error :messages="$errors->get('password')" class="mt-1" />
         </div>
 
         <!-- Remember Me -->
-        <div class="flex items-center gap-2">
-            <input id="remember_me" type="checkbox" name="remember"
-                class="w-4 h-4 rounded border-slate-300 text-green-600 focus:ring-green-500 cursor-pointer">
-            <label for="remember_me" class="text-sm text-slate-500 font-semibold cursor-pointer select-none">
-                Ingat perangkat saya
+        <div class="flex items-center gap-3 ml-1">
+            <div class="relative flex items-center">
+                <input id="remember_me" type="checkbox" name="remember"
+                    class="w-5 h-5 rounded-lg border-slate-200 text-green-600 focus:ring-green-500/20 cursor-pointer transition-all">
+            </div>
+            <label for="remember_me" class="text-xs text-slate-500 font-bold cursor-pointer select-none">
+                Ingat saya di perangkat ini
             </label>
         </div>
 
         <!-- Submit -->
         <button type="submit"
-            class="w-full bg-green-600 hover:bg-green-700 active:bg-green-800 text-white font-extrabold py-3.5 rounded-xl transition-all shadow-lg shadow-green-600/10 text-sm flex items-center justify-center gap-2">
-            <i class="fas fa-sign-in-alt"></i>
-            Masuk Akun
+            class="w-full bg-slate-900 hover:bg-black text-white font-black py-4 rounded-2xl transition-all shadow-xl shadow-slate-200 active:scale-[0.98] flex items-center justify-center gap-3 uppercase tracking-[0.2em] text-[10px] sm:text-xs">
+            Masuk Akun <i class="fas fa-arrow-right text-[10px]"></i>
         </button>
     </form>
 
     @if (Route::has('register'))
-        <div class="mt-6 text-center text-sm font-semibold text-slate-400">
-            Belum punya akun?
-            <a href="{{ route('register') }}" class="text-green-600 hover:text-green-700 font-bold ml-1 transition-colors">
-                Daftar Baru
-            </a>
+        <div class="mt-10 pt-8 border-t border-slate-100 text-center">
+            <p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+                Belum punya akun? 
+                <a href="{{ route('register') }}" class="text-green-600 hover:text-green-700 font-black ml-2 transition-all">
+                    Daftar Baru Sekarang
+                </a>
+            </p>
         </div>
     @endif
 </x-guest-layout>

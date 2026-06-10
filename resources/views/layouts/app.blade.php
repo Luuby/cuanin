@@ -11,6 +11,9 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+        
+        <!-- Icons -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
         <!-- Scripts -->
         <link rel="icon" type="image/png" href="{{ asset('icon Cuanin.png') }}">
@@ -36,7 +39,7 @@
             .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
         </style>
     </head>
-    <body class="antialiased bg-slate-50 min-h-screen selection:bg-emerald-100 selection:text-emerald-900 custom-scrollbar">
+    <body class="antialiased bg-slate-50 min-h-screen selection:bg-emerald-100 selection:text-emerald-900 custom-scrollbar" x-data="{ sidebarOpen: false }">
         @include('layouts.sidebar')
 
         <div class="sm:ml-72 min-h-screen flex flex-col">
@@ -46,7 +49,7 @@
                     <x-application-logo class="h-8 w-auto text-emerald-600" />
                     <span class="font-extrabold tracking-tight text-slate-900">Cuanin</span>
                 </div>
-                <button @click="document.getElementById('sidebar').classList.toggle('-translate-x-full')" 
+                <button @click="sidebarOpen = !sidebarOpen" 
                     class="p-2 text-slate-600 hover:bg-emerald-50 hover:text-emerald-600 rounded-xl transition-all">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                 </button>
@@ -54,7 +57,7 @@
 
             <!-- Page Heading -->
             @isset($header)
-                <header class="bg-white border-b border-slate-100 sticky top-0 z-30 px-6 py-5 lg:px-10">
+                <header class="bg-white border-b border-slate-100 sticky top-0 z-30 px-5 sm:px-6 py-5 lg:px-10">
                     <div class="max-w-7xl mx-auto">
                         {{ $header }}
                     </div>
@@ -62,7 +65,7 @@
             @endisset
 
             <!-- Page Content -->
-            <main class="p-6 lg:p-10 flex-1">
+            <main class="p-4 sm:p-6 lg:p-10 flex-1">
                 <div class="max-w-7xl mx-auto">
                     <!-- Session Feedback -->
                     @if(session('success'))
@@ -89,7 +92,7 @@
             </main>
 
             <!-- Footer -->
-            <footer class="px-6 lg:px-10 py-5 border-t border-slate-100 bg-white">
+            <footer class="px-5 sm:px-6 lg:px-10 py-5 border-t border-slate-100 bg-white">
                 <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
                     <div class="flex items-center gap-2">
                         <div class="w-5 h-5 rounded-md bg-green-600 flex items-center justify-center">
@@ -104,5 +107,6 @@
                 </div>
             </footer>
         </div>
+        @stack('scripts')
     </body>
 </html>

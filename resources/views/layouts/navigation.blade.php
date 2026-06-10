@@ -34,7 +34,18 @@
                     </x-slot>
 
                     <x-slot name="content">
-                        <x-dropdown-link :href="route('profile.edit')">
+                        @php
+                            $role = strtolower(trim(Auth::user()->role));
+                            $profileRoute = 'profile.edit';
+                            if ($role === 'user') {
+                                $profileRoute = 'user.profile';
+                            } elseif ($role === 'petugas') {
+                                $profileRoute = 'petugas.profile';
+                            } elseif ($role === 'mitra') {
+                                $profileRoute = 'mitra.profile';
+                            }
+                        @endphp
+                        <x-dropdown-link :href="route($profileRoute)">
                             {{ __('Profile') }}
                         </x-dropdown-link>
 
@@ -80,7 +91,18 @@
             </div>
 
             <div class="mt-3 space-y-1">
-                <x-responsive-nav-link :href="route('profile.edit')">
+                @php
+                    $role = strtolower(trim(Auth::user()->role));
+                    $profileRoute = 'profile.edit';
+                    if ($role === 'user') {
+                        $profileRoute = 'user.profile';
+                    } elseif ($role === 'petugas') {
+                        $profileRoute = 'petugas.profile';
+                    } elseif ($role === 'mitra') {
+                        $profileRoute = 'mitra.profile';
+                    }
+                @endphp
+                <x-responsive-nav-link :href="route($profileRoute)">
                     {{ __('Profile') }}
                 </x-responsive-nav-link>
 

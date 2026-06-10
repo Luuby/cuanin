@@ -120,120 +120,116 @@
     </header>
 
     <!-- HERO -->
-    <section class="relative overflow-hidden py-16 lg:py-24 bg-gradient-to-b from-green-50 to-white">
+    <section class="relative overflow-hidden pt-10 sm:pt-20 pb-20 sm:pb-32 bg-gradient-to-b from-emerald-50 to-white">
         <div class="absolute top-1/4 left-10 w-80 h-80 bg-green-200 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-pulse"></div>
         <div class="absolute bottom-10 right-10 w-96 h-96 bg-amber-100 rounded-full mix-blend-multiply filter blur-3xl opacity-55 animate-pulse" style="animation-delay:2.5s"></div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
 
                 <!-- Text -->
-                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 bg-green-100 border border-green-200 px-4 py-1.5 rounded-full">
-                        <span class="w-2.5 h-2.5 bg-green-500 rounded-full animate-ping"></span>
-                        <span class="text-xs font-bold text-green-900 tracking-wider uppercase">Cuanin Apps v1.2 - Rilis Resmi</span>
+                <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-white/70 backdrop-blur-md border border-emerald-100 px-4 py-2 rounded-2xl shadow-sm">
+                        <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-ping"></span>
+                        <span class="text-[10px] font-black text-emerald-900 tracking-[0.2em] uppercase">Cuanin Apps v1.2</span>
                     </div>
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-none">
-                        Ubah Sampah Jadi<br>
-                        <span class="bg-gradient-to-r from-green-600 to-amber-500 bg-clip-text text-transparent">Saldo Cuan</span> Digital!
+                    <h1 class="text-5xl sm:text-7xl lg:text-8xl font-black text-slate-900 leading-[0.95] tracking-tight">
+                        Ubah <span class="bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent">Sampah</span><br>
+                        Jadi <span class="relative">Saldo Cuan<span class="absolute bottom-2 left-0 w-full h-3 bg-emerald-200/50 -z-10 rounded-full"></span></span> Digital!
                     </h1>
-                    <p class="text-base sm:text-lg text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                        Cuanin adalah platform bank sampah digital terpadu yang mempermudah Anda menjadwalkan penjemputan sampah, memantau timbangan riil, dan langsung mencairkan saldo tabungan ke rekening atau e-wallet pilihan secara aman dan transparan.
+                    <p class="text-base sm:text-xl text-slate-500 font-bold max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Cuanin adalah platform bank sampah digital terpadu yang mempermudah Anda menjadwalkan penjemputan sampah dan memantau tabungan secara transparan.
                     </p>
 
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
-                        <a href="{{ Route::has('register') ? route('register') : '#' }}" class="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-extrabold px-8 py-4 rounded-2xl shadow-xl shadow-green-600/30 transition-all flex items-center justify-center gap-3">
-                            <i class="fas fa-calendar-plus text-lg"></i>
-                            <span>Daftar & Setor Sampah</span>
+                        <a href="{{ Route::has('register') ? route('register') : '#' }}" class="w-full sm:w-auto bg-slate-900 hover:bg-black text-white font-black px-10 py-5 rounded-[2rem] shadow-2xl shadow-slate-300 transition-all active:scale-[0.98] flex items-center justify-center gap-3 text-xs uppercase tracking-[0.2em]">
+                             <span>Mulai Sekarang</span>
+                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
                         </a>
-                        <a href="#katalog" class="w-full sm:w-auto bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold px-8 py-4 rounded-2xl transition-all flex items-center justify-center gap-2 shadow-sm">
-                            <span>Lihat Katalog Harga</span>
-                            <i class="fas fa-arrow-down text-xs text-slate-400"></i>
+                        <a href="#katalog" class="w-full sm:w-auto bg-white/50 backdrop-blur-sm border border-slate-200 text-slate-700 font-black px-10 py-5 rounded-[2rem] transition-all flex items-center justify-center gap-2 shadow-sm text-xs uppercase tracking-[0.2em] hover:bg-white">
+                            <span>Lihat Katalog</span>
+                            <i class="fas fa-chevron-down text-[10px] text-slate-400"></i>
                         </a>
                     </div>
 
                     <!-- Stats -->
-                    <div class="pt-8 grid grid-cols-3 gap-4 border-t border-slate-100 max-w-md mx-auto lg:mx-0">
+                    <div class="pt-10 grid grid-cols-3 gap-6 border-t border-slate-100 max-w-md mx-auto lg:mx-0">
                         <div>
-                            <span class="block text-2xl font-extrabold text-green-700">12.4 Ton</span>
-                            <span class="text-xs text-slate-500 font-medium">Sampah Terdaur</span>
+                            <span class="block text-lg sm:text-xl md:text-2xl font-black text-slate-900 tracking-tight">{{ number_format($stats['total_terdaur'], 1) }}t</span>
+                            <span class="text-[9px] text-slate-400 font-black uppercase tracking-widest">Terdaur</span>
                         </div>
                         <div>
-                            <span class="block text-2xl font-extrabold text-amber-600">Rp 150Jt+</span>
-                            <span class="text-xs text-slate-500 font-medium">Cuan Disalurkan</span>
+                            <span class="block text-lg sm:text-xl md:text-2xl font-black text-emerald-600 tracking-tight">
+                                @if($stats['total_disalurkan'] >= 1000000)
+                                    Rp {{ number_format($stats['total_disalurkan'] / 1000000, 1) }}jt+
+                                @else
+                                    Rp {{ number_format($stats['total_disalurkan'] / 1000, 0) }}k+
+                                @endif
+                            </span>
+                            <span class="text-[9px] text-slate-400 font-black uppercase tracking-widest">Disalurkan</span>
                         </div>
                         <div>
-                            <span class="block text-2xl font-extrabold text-green-700">1,500+</span>
-                            <span class="text-xs text-slate-500 font-medium">Nasabah Aktif</span>
+                            <span class="block text-lg sm:text-xl md:text-2xl font-black text-slate-900 tracking-tight">
+                                @if($stats['total_nasabah'] >= 1000)
+                                    {{ number_format($stats['total_nasabah'] / 1000, 1) }}k+
+                                @else
+                                    {{ $stats['total_nasabah'] }}
+                                @endif
+                            </span>
+                            <span class="text-[9px] text-slate-400 font-black uppercase tracking-widest">Nasabah</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- App Mockup Card -->
-                <div class="lg:col-span-5 relative">
+                <div class="lg:col-span-5 relative hidden sm:block">
                     <div class="relative mx-auto max-w-[340px] lg:max-w-none">
-                        <div class="absolute -top-4 -left-4 w-full h-full bg-green-500/10 rounded-3xl transform -rotate-2 z-0"></div>
-                        <div class="absolute -bottom-4 -right-4 w-full h-full bg-amber-500/10 rounded-3xl transform rotate-2 z-0"></div>
-                        <div class="relative bg-white border border-slate-200 rounded-3xl p-6 shadow-2xl z-10 space-y-5">
+                        <div class="absolute -top-4 -left-4 w-full h-full bg-green-500/10 rounded-[3rem] transform -rotate-2 z-0"></div>
+                        <div class="absolute -bottom-4 -right-4 w-full h-full bg-amber-500/10 rounded-[3rem] transform rotate-2 z-0"></div>
+                        <div class="relative bg-white/80 backdrop-blur-xl border border-white rounded-[2.5rem] p-8 shadow-2xl z-10 space-y-6">
                             <!-- Header -->
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center text-green-600">
-                                        <i class="fas fa-user-circle text-2xl"></i>
+                                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-600 text-xl font-['Segoe_UI_Emoji']">
+                                        👤
                                     </div>
                                     <div>
-                                        <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Nasabah Premium</p>
-                                        <h4 class="font-bold text-slate-800 text-sm">Ahmad Fauzi</h4>
+                                        <p class="text-[9px] text-slate-400 font-black uppercase tracking-widest">Nasabah Premium</p>
+                                        <h4 class="font-black text-slate-800 text-sm tracking-tight">Ahmad Fauzi</h4>
                                     </div>
                                 </div>
-                                <span class="bg-green-100 text-green-800 text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase">ID: USR-89211</span>
+                                <span class="bg-emerald-50 text-emerald-600 text-[9px] font-black px-3 py-1 rounded-lg uppercase tracking-wider">Verified</span>
                             </div>
 
                             <!-- Balance Widget -->
-                            <div class="bg-gradient-to-br from-slate-900 via-green-900 to-slate-950 p-5 rounded-2xl text-white shadow-lg relative overflow-hidden">
-                                <div class="absolute right-0 bottom-0 opacity-10 translate-x-4 translate-y-4">
-                                    <i class="fas fa-recycle text-9xl"></i>
+                            <div class="bg-slate-900 p-7 rounded-[2rem] text-white shadow-xl relative overflow-hidden group">
+                                <div class="absolute right-0 bottom-0 opacity-10 translate-x-4 translate-y-4 group-hover:scale-110 transition-transform duration-700">
+                                    <svg class="w-32 h-32" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.82v-1.91c-.06-.01-.11-.02-.17-.03-1.64-.32-3.11-1.28-3.95-2.58l1.63-1.63c.53.84 1.39 1.41 2.32 1.63v-3.77c-2.07-.63-3.66-1.57-3.66-3.7 0-1.89 1.34-3.41 3.17-3.86V6h2.82v1.94c.04.01.09.02.13.03 1.36.27 2.62.98 3.39 1.95l-1.62 1.62c-.41-.57-1.07-1.01-1.77-1.22v3.63c2.25.75 3.82 1.77 3.82 4.09 0 2.1-1.55 3.51-3.28 3.93zM10.59 10.7c0 .54.55.93 1.32 1.2V9.33c-.76.22-1.32.74-1.32 1.37zm2.82 4.41v2.54c.94-.27 1.5-.94 1.5-1.57 0-.58-.58-.92-1.5-1.22v.25z"/></svg>
                                 </div>
-                                <span class="text-[10px] text-green-200 font-bold uppercase tracking-wider">Saldo Tabungan Aktif</span>
-                                <div class="flex items-baseline gap-1 mt-1">
-                                    <span class="text-lg font-bold text-green-300">Rp</span>
-                                    <span class="text-3xl font-extrabold tracking-tight">750.000</span>
+                                <p class="text-[9px] text-emerald-400 font-black uppercase tracking-[0.2em] mb-1">Total Saldo Aktif</p>
+                                <div class="flex items-baseline gap-1">
+                                    <span class="text-xl font-black text-emerald-500/50">Rp</span>
+                                    <span class="text-4xl font-black tracking-tighter">750.000</span>
                                 </div>
-                                <div class="mt-4 pt-4 border-t border-white/10 flex justify-between items-center text-[10px] text-slate-400">
-                                    <span>Penarikan terakhir: Kemarin</span>
-                                    <span class="font-bold text-green-400"><i class="fas fa-shield-alt mr-1"></i>Ledger Verified</span>
-                                </div>
-                            </div>
-
-                            <!-- CTA Grid -->
-                            <div class="grid grid-cols-2 gap-3">
-                                <a href="{{ Route::has('login') ? route('login') : '#' }}" class="flex flex-col items-center justify-center p-3 border border-slate-100 rounded-xl hover:bg-green-50 hover:border-green-300 transition-all text-slate-700 gap-1.5 shadow-sm">
-                                    <i class="fas fa-truck-pickup text-green-500 text-lg"></i>
-                                    <span class="text-xs font-bold">Pesan Penjemputan</span>
-                                </a>
-                                <a href="{{ Route::has('login') ? route('login') : '#' }}" class="flex flex-col items-center justify-center p-3 border border-slate-100 rounded-xl hover:bg-amber-50 hover:border-amber-300 transition-all text-slate-700 gap-1.5 shadow-sm">
-                                    <i class="fas fa-money-bill-wave text-amber-500 text-lg"></i>
-                                    <span class="text-xs font-bold">Tarik Saldo</span>
-                                </a>
                             </div>
 
                             <!-- Activity -->
-                            <div class="space-y-2">
-                                <div class="flex items-center justify-between text-[10px] font-bold text-slate-400 uppercase tracking-widest">
-                                    <span>Log Transaksi Terakhir</span>
-                                    <span class="text-green-600">Selesai</span>
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between text-[9px] font-black text-slate-400 uppercase tracking-[0.2em]">
+                                    <span>Log Aktivitas</span>
+                                    <span class="text-emerald-500">Baru</span>
                                 </div>
-                                <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl text-xs">
-                                    <div class="flex items-center gap-2">
-                                        <div class="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-700">
-                                            <i class="fas fa-check text-xs"></i>
+                                <div class="flex items-center justify-between p-4 bg-slate-50 border border-slate-100 rounded-2xl text-xs">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-emerald-600 font-['Segoe_UI_Emoji'] text-lg">
+                                            🚛
                                         </div>
                                         <div>
-                                            <p class="font-bold text-slate-800">Setor Botol Plastik PET</p>
-                                            <p class="text-[9px] text-slate-400">12.5 Kg • Petugas: Budi</p>
+                                            <p class="font-black text-slate-800 tracking-tight">Setor Botol PET</p>
+                                            <p class="text-[9px] text-slate-400 font-bold uppercase tracking-widest">12.5 Kg • Budi</p>
                                         </div>
                                     </div>
-                                    <span class="font-extrabold text-emerald-600">+Rp 56.250</span>
+                                    <span class="font-black text-emerald-600 tracking-tight">+56k</span>
                                 </div>
                             </div>
                         </div>
@@ -245,28 +241,28 @@
 
     <!-- IMPACT STATS -->
     <section class="py-12 bg-white border-y border-slate-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <p class="text-center text-xs font-bold text-slate-400 tracking-widest uppercase mb-8">Pencapaian Kolektif Komunitas Cuanin</p>
+        <div class="max-w-7xl mx-auto px-6 sm:px-10">
+            <p class="text-center text-[10px] whitespace-nowrap sm:text-xs font-bold text-slate-400 tracking-[0.2em] uppercase mb-10">Pencapaian Kolektif Komunitas Cuanin</p>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 flex items-center gap-4 hover:shadow-sm transition-all">
-                    <div class="w-12 h-12 rounded-xl bg-green-100 text-green-700 flex items-center justify-center text-2xl"><i class="fas fa-recycle"></i></div>
+                <div class="bg-slate-50/50 p-6 rounded-3xl border border-slate-100 flex items-center gap-5 hover:shadow-xl hover:shadow-emerald-500/5 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform duration-500 shadow-inner"><i class="fas fa-recycle animate-[spin_8s_linear_infinite]"></i></div>
                     <div>
-                        <span class="block text-2xl font-extrabold text-slate-800">4,812 kg</span>
-                        <span class="text-xs text-slate-500 font-medium">Plastik Berhasil Didaur Ulang</span>
+                        <span class="block text-2xl font-black text-slate-900 tracking-tight">{{ number_format($stats['plastik_didaur'], 0, ',', '.') }} kg</span>
+                        <span class="text-[11px] text-slate-500 font-bold uppercase tracking-wide">Plastik Didaur Ulang</span>
                     </div>
                 </div>
-                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 flex items-center gap-4 hover:shadow-sm transition-all">
-                    <div class="w-12 h-12 rounded-xl bg-green-100 text-green-700 flex items-center justify-center text-2xl"><i class="fas fa-tree"></i></div>
+                <div class="bg-slate-50/50 p-6 rounded-3xl border border-slate-100 flex items-center gap-5 hover:shadow-xl hover:shadow-emerald-500/5 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform duration-500 shadow-inner"><i class="fas fa-tree"></i></div>
                     <div>
-                        <span class="block text-2xl font-extrabold text-slate-800">120 Ton CO₂</span>
-                        <span class="text-xs text-slate-500 font-medium">Emisi Gas Karbon Dikurangi</span>
+                        <span class="block text-2xl font-black text-slate-900 tracking-tight">{{ number_format($stats['co2_reduced'], 1) }} Ton CO₂</span>
+                        <span class="text-[11px] text-slate-500 font-bold uppercase tracking-wide">Emisi Karbon Dikurangi</span>
                     </div>
                 </div>
-                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 flex items-center gap-4 hover:shadow-sm transition-all">
-                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl"><i class="fas fa-building"></i></div>
+                <div class="bg-slate-50/50 p-6 rounded-3xl border border-slate-100 flex items-center gap-5 hover:shadow-xl hover:shadow-amber-500/5 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform duration-500 shadow-inner"><i class="fas fa-landmark"></i></div>
                     <div>
-                        <span class="block text-2xl font-extrabold text-slate-800">15 Bank Sampah</span>
-                        <span class="text-xs text-slate-500 font-medium">Cabang Unit Kemitraan Aktif</span>
+                        <span class="block text-2xl font-black text-slate-900 tracking-tight">{{ $stats['bank_sampah'] }} Unit</span>
+                        <span class="text-[11px] text-slate-500 font-bold uppercase tracking-wide">Mitra Bank Sampah Aktif</span>
                     </div>
                 </div>
             </div>
@@ -345,123 +341,148 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 
                 <!-- Katalog -->
-                <div class="lg:col-span-8 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="lg:col-span-8 bg-white/80 backdrop-blur-xl border border-slate-100 rounded-3xl sm:rounded-[2.5rem] p-8 md:p-12 shadow-2xl shadow-slate-200/40 space-y-10">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                         <div>
-                            <h3 class="text-2xl font-extrabold text-slate-900 tracking-tight">Katalog Harga Komoditas</h3>
-                            <p class="text-xs text-slate-500 font-semibold mt-1">Pembaruan harian real-time sesuai fluktuasi pasar</p>
+                            <h3 class="text-3xl font-black text-slate-900 tracking-tight uppercase">Komoditas <span class="text-emerald-600">Cuan</span></h3>
+                            <p class="text-slate-500 font-bold text-sm mt-1">Pembaruan harian sesuai fluktuasi pasar.</p>
                         </div>
-                        <div class="relative">
-                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400"><i class="fas fa-search text-sm"></i></span>
-                            <input type="text" id="trash-search" oninput="filterTrashTable()" placeholder="Cari jenis sampah..." class="pl-10 pr-4 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-500 w-full sm:w-64 bg-slate-50 font-medium">
+                        <div class="relative group">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-slate-400 group-focus-within:text-emerald-500 transition-colors">
+                                <i class="fas fa-search text-sm"></i>
+                            </span>
+                            <input type="text" id="trash-search" oninput="filterTrashTable()" placeholder="Cari jenis sampah..." class="pl-12 pr-6 py-4 border-slate-100 bg-slate-50 rounded-2xl text-sm focus:outline-none focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 w-full sm:w-72 font-bold transition-all shadow-inner">
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap gap-2">
-                        <button onclick="filterCategory('All', this)" class="category-btn active-cat px-4 py-1.5 bg-green-600 text-white text-xs font-bold rounded-full transition-all">Semua Kategori</button>
-                        <button onclick="filterCategory('Organik', this)" class="category-btn px-4 py-1.5 bg-slate-100 hover:bg-green-50 text-slate-700 text-xs font-bold rounded-full transition-all">Organik</button>
-                        <button onclick="filterCategory('Anorganik', this)" class="category-btn px-4 py-1.5 bg-slate-100 hover:bg-green-50 text-slate-700 text-xs font-bold rounded-full transition-all">Anorganik</button>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="filterCategory('All', this)" class="category-btn active-cat px-6 py-2.5 bg-slate-900 text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-xl transition-all shadow-lg active:scale-95">Semua</button>
+                        <button onclick="filterCategory('Organik', this)" class="category-btn px-6 py-2.5 bg-white text-slate-500 border border-slate-100 text-[10px] font-black uppercase tracking-[0.2em] rounded-xl transition-all hover:bg-emerald-50 hover:text-emerald-600 active:scale-95">Organik</button>
+                        <button onclick="filterCategory('Anorganik', this)" class="category-btn px-6 py-2.5 bg-white text-slate-500 border border-slate-100 text-[10px] font-black uppercase tracking-[0.2em] rounded-xl transition-all hover:bg-blue-50 hover:text-blue-600 active:scale-95">Anorganik</button>
                     </div>
 
-                    <div class="overflow-x-auto border border-slate-100 rounded-2xl">
-                        <table class="w-full text-left text-sm" id="trash-table">
-                            <thead class="bg-slate-50 text-slate-500 font-bold text-xs uppercase tracking-wider border-b border-slate-100">
+                    <div class="overflow-x-auto rounded-[2rem] border border-slate-50">
+                        <table class="hidden sm:table w-full text-left" id="trash-table">
+                            <thead class="bg-slate-50/50 text-slate-400 font-black text-[10px] uppercase tracking-[0.3em] border-b border-slate-100">
                                 <tr>
-                                    <th class="p-4">Jenis Sampah</th>
-                                    <th class="p-4">Kategori</th>
-                                    <th class="p-4">Harga / Kg</th>
-                                    <th class="p-4 text-center">Hitung</th>
+                                    <th class="px-8 py-6">Item Sampah</th>
+                                    <th class="px-8 py-6">Kategori</th>
+                                    <th class="px-8 py-6 text-right">Harga / Kg</th>
+                                    <th class="px-8 py-6 text-center">Aksi</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-slate-100 text-slate-700 font-medium">
-                                <tr class="hover:bg-slate-50/50 transition-colors" data-category="Anorganik">
-                                    <td class="p-4"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">🥤</div><span class="font-bold text-slate-800">Botol Plastik PET</span></div></td>
-                                    <td class="p-4"><span class="bg-blue-100 text-blue-800 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">Anorganik</span></td>
-                                    <td class="p-4 text-green-700 font-extrabold">Rp 4.500</td>
-                                    <td class="p-4 text-center"><button onclick="addToCalc('Botol Plastik PET', 4500)" class="text-xs bg-green-50 hover:bg-green-600 text-green-700 hover:text-white px-3 py-1.5 rounded-lg transition-all font-bold">Pilih</button></td>
-                                </tr>
-                                <tr class="hover:bg-slate-50/50 transition-colors" data-category="Anorganik">
-                                    <td class="p-4"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">📦</div><span class="font-bold text-slate-800">Kardus Bekas Tebal</span></div></td>
-                                    <td class="p-4"><span class="bg-blue-100 text-blue-800 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">Anorganik</span></td>
-                                    <td class="p-4 text-green-700 font-extrabold">Rp 3.200</td>
-                                    <td class="p-4 text-center"><button onclick="addToCalc('Kardus Bekas Tebal', 3200)" class="text-xs bg-green-50 hover:bg-green-600 text-green-700 hover:text-white px-3 py-1.5 rounded-lg transition-all font-bold">Pilih</button></td>
-                                </tr>
-                                <tr class="hover:bg-slate-50/50 transition-colors" data-category="Anorganik">
-                                    <td class="p-4"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">📰</div><span class="font-bold text-slate-800">Kertas Koran / HVS</span></div></td>
-                                    <td class="p-4"><span class="bg-blue-100 text-blue-800 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">Anorganik</span></td>
-                                    <td class="p-4 text-green-700 font-extrabold">Rp 2.800</td>
-                                    <td class="p-4 text-center"><button onclick="addToCalc('Kertas Koran / HVS', 2800)" class="text-xs bg-green-50 hover:bg-green-600 text-green-700 hover:text-white px-3 py-1.5 rounded-lg transition-all font-bold">Pilih</button></td>
-                                </tr>
-                                <tr class="hover:bg-slate-50/50 transition-colors" data-category="Anorganik">
-                                    <td class="p-4"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">🥫</div><span class="font-bold text-slate-800">Kaleng Aluminium / Besi</span></div></td>
-                                    <td class="p-4"><span class="bg-blue-100 text-blue-800 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">Anorganik</span></td>
-                                    <td class="p-4 text-green-700 font-extrabold">Rp 8.000</td>
-                                    <td class="p-4 text-center"><button onclick="addToCalc('Kaleng Aluminium / Besi', 8000)" class="text-xs bg-green-50 hover:bg-green-600 text-green-700 hover:text-white px-3 py-1.5 rounded-lg transition-all font-bold">Pilih</button></td>
-                                </tr>
-                                <tr class="hover:bg-slate-50/50 transition-colors" data-category="Organik">
-                                    <td class="p-4"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">🍂</div><span class="font-bold text-slate-800">Daun Kering Kompos</span></div></td>
-                                    <td class="p-4"><span class="bg-emerald-100 text-emerald-800 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">Organik</span></td>
-                                    <td class="p-4 text-green-700 font-extrabold">Rp 1.500</td>
-                                    <td class="p-4 text-center"><button onclick="addToCalc('Daun Kering Kompos', 1500)" class="text-xs bg-green-50 hover:bg-green-600 text-green-700 hover:text-white px-3 py-1.5 rounded-lg transition-all font-bold">Pilih</button></td>
-                                </tr>
-                                <tr class="hover:bg-slate-50/50 transition-colors" data-category="Anorganik">
-                                    <td class="p-4"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">🔌</div><span class="font-bold text-slate-800">Elektronik Rusak</span></div></td>
-                                    <td class="p-4"><span class="bg-blue-100 text-blue-800 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">Anorganik</span></td>
-                                    <td class="p-4 text-green-700 font-extrabold">Rp 12.000</td>
-                                    <td class="p-4 text-center"><button onclick="addToCalc('Elektronik Rusak', 12000)" class="text-xs bg-green-50 hover:bg-green-600 text-green-700 hover:text-white px-3 py-1.5 rounded-lg transition-all font-bold">Pilih</button></td>
-                                </tr>
-                                <tr class="hover:bg-slate-50/50 transition-colors" data-category="Anorganik">
-                                    <td class="p-4"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">🛢️</div><span class="font-bold text-slate-800">Minyak Jelantah</span></div></td>
-                                    <td class="p-4"><span class="bg-blue-100 text-blue-800 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">Anorganik</span></td>
-                                    <td class="p-4 text-green-700 font-extrabold">Rp 7.500</td>
-                                    <td class="p-4 text-center"><button onclick="addToCalc('Minyak Jelantah', 7500)" class="text-xs bg-green-50 hover:bg-green-600 text-green-700 hover:text-white px-3 py-1.5 rounded-lg transition-all font-bold">Pilih</button></td>
-                                </tr>
+                            <tbody class="divide-y divide-slate-50 text-slate-700">
+                                @forelse($jenisSampah as $sampah)
+                                    <tr class="hover:bg-emerald-50/30 transition-all group" data-category="{{ $sampah->kategori }}">
+                                        <td class="px-8 py-6">
+                                            <div class="flex items-center gap-4">
+                                                <div class="w-12 h-12 rounded-2xl bg-white shadow-sm border border-slate-100 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform font-['Segoe_UI_Emoji']">
+                                                    @if($sampah->kategori == 'Organik') 🍃 @elseif($sampah->kategori == 'B3') ⚠️ @else ♻️ @endif
+                                                </div>
+                                                <div>
+                                                    <span class="block font-black text-slate-800 text-sm tracking-tight">{{ $sampah->nama_sampah }}</span>
+                                                    <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest">Update Today</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-8 py-6">
+                                            <span class="px-3 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest
+                                                @if($sampah->kategori == 'Organik') bg-emerald-100 text-emerald-700
+                                                @elseif($sampah->kategori == 'B3') bg-red-100 text-red-700
+                                                @else bg-blue-100 text-blue-700 @endif">
+                                                {{ $sampah->kategori }}
+                                            </span>
+                                        </td>
+                                        <td class="px-8 py-6 text-right">
+                                            <span class="font-black text-slate-900">Rp {{ number_format($sampah->harga_per_kg, 0, ',', '.') }}</span>
+                                        </td>
+                                        <td class="px-8 py-6 text-center">
+                                            <button onclick="addToCalc('{{ $sampah->nama_sampah }}', {{ $sampah->harga_per_kg }})" class="bg-slate-900 text-white hover:bg-emerald-600 px-5 py-2.5 rounded-xl transition-all font-black text-[10px] uppercase tracking-widest shadow-md active:scale-95">Hitung</button>
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="4" class="px-8 py-20 text-center text-slate-300 font-black uppercase tracking-widest text-xs italic">Belum ada data komoditas.</td>
+                                    </tr>
+                                @endforelse
                             </tbody>
                         </table>
+
+                        <!-- Mobile Card List -->
+                        <div class="block sm:hidden divide-y divide-slate-50" id="trash-list-mobile">
+                            @forelse($jenisSampah as $sampah)
+                                <div class="p-6 space-y-4 hover:bg-emerald-50/20 transition-all group" data-category="{{ $sampah->kategori }}">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-xl group-hover:scale-110 transition-transform font-['Segoe_UI_Emoji']">
+                                                @if($sampah->kategori == 'Organik') 🍃 @elseif($sampah->kategori == 'B3') ⚠️ @else ♻️ @endif
+                                            </div>
+                                            <div>
+                                                <h4 class="font-black text-slate-800 text-sm tracking-tight">{{ $sampah->nama_sampah }}</h4>
+                                                <span class="px-2 py-0.5 rounded-md text-[8px] font-black uppercase tracking-widest
+                                                    @if($sampah->kategori == 'Organik') bg-emerald-100 text-emerald-700
+                                                    @elseif($sampah->kategori == 'B3') bg-red-100 text-red-700
+                                                    @else bg-blue-100 text-blue-700 @endif">
+                                                    {{ $sampah->kategori }}
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="text-right">
+                                            <span class="block text-[8px] font-black text-slate-400 uppercase tracking-widest">Harga / Kg</span>
+                                            <span class="text-sm font-black text-emerald-600">Rp {{ number_format($sampah->harga_per_kg, 0, ',', '.') }}</span>
+                                        </div>
+                                    </div>
+                                    <button onclick="addToCalc('{{ $sampah->nama_sampah }}', {{ $sampah->harga_per_kg }})" class="w-full bg-slate-900 text-white font-black py-3 rounded-xl text-[9px] uppercase tracking-[0.2em] shadow-lg active:scale-[0.98] transition-all">
+                                        Simulasi Hitung
+                                    </button>
+                                </div>
+                            @empty
+                                <div class="p-10 text-center text-slate-300 font-bold italic text-xs">Belum ada data.</div>
+                            @endforelse
+                        </div>
                     </div>
                 </div>
 
                 <!-- Kalkulator -->
-                <div class="lg:col-span-4 bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-200/80 space-y-6">
-                    <div class="border-b border-slate-100 pb-4">
-                        <h3 class="text-xl font-extrabold tracking-tight text-slate-900">Kalkulator Cuan</h3>
-                        <p class="text-xs text-slate-500 mt-1">Prediksi total nominal dana tabungan Anda.</p>
-                    </div>
-                    <div class="space-y-4">
-                        <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Item Sampah</label>
-                            <select id="calc-item" onchange="selectFromDropdown(this)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-green-500 text-slate-700 font-semibold cursor-pointer">
-                                <option value="" data-price="0">-- Pilih Jenis Sampah --</option>
-                                <option value="Botol Plastik PET" data-price="4500">Botol Plastik PET (Rp 4.500/Kg)</option>
-                                <option value="Kardus Bekas Tebal" data-price="3200">Kardus Bekas Tebal (Rp 3.200/Kg)</option>
-                                <option value="Kertas Koran / HVS" data-price="2800">Kertas Koran / HVS (Rp 2.800/Kg)</option>
-                                <option value="Kaleng Aluminium / Besi" data-price="8000">Kaleng Aluminium / Besi (Rp 8.000/Kg)</option>
-                                <option value="Daun Kering Kompos" data-price="1500">Daun Kering Kompos (Rp 1.500/Kg)</option>
-                                <option value="Elektronik Rusak" data-price="12000">Elektronik Rusak (Rp 12.000/Kg)</option>
-                                <option value="Minyak Jelantah" data-price="7500">Minyak Jelantah (Rp 7.500/Kg)</option>
-                            </select>
+                <div class="lg:col-span-4 bg-slate-900 text-white rounded-3xl sm:rounded-[2.5rem] p-8 md:p-10 shadow-2xl relative overflow-hidden group">
+                    <div class="absolute -right-20 -top-20 w-64 h-64 bg-emerald-500 rounded-full blur-[100px] opacity-20 group-hover:opacity-30 transition-opacity"></div>
+                    <div class="relative z-10 space-y-8">
+                        <div class="border-b border-white/10 pb-6">
+                            <h3 class="text-2xl font-black tracking-tight uppercase">Simulasi <span class="text-emerald-400">Cuan</span></h3>
+                            <p class="text-slate-400 font-bold text-xs mt-1">Prediksi tabungan Anda secara instan.</p>
                         </div>
-                        <div class="grid grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Harga / Kg</label>
-                                <input type="text" id="calc-price" readonly value="Rp 0" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-green-600 font-extrabold focus:outline-none">
+                        <div class="space-y-6">
+                            <div class="space-y-2">
+                                <label class="block text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 ml-1">Pilih Komoditas</label>
+                                <select id="calc-item" onchange="selectFromDropdown(this)" class="w-full bg-white/5 border-white/10 rounded-2xl px-6 py-5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 font-bold appearance-none cursor-pointer">
+                                    <option value="" class="bg-slate-900" data-price="0">-- Pilih Jenis --</option>
+                                    @foreach($jenisSampah as $sampah)
+                                        <option value="{{ $sampah->nama_sampah }}" class="bg-slate-900" data-price="{{ $sampah->harga_per_kg }}">{{ $sampah->nama_sampah }}</option>
+                                    @endforeach
+                                </select>
                             </div>
-                            <div>
-                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Berat Est. (Kg)</label>
-                                <input type="number" id="calc-weight" oninput="calculateCuan()" min="1" value="1" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-green-500 text-slate-800 font-extrabold">
+                            <div class="grid grid-cols-1 gap-6">
+                                <div class="space-y-2">
+                                    <label class="block text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 ml-1">Estimasi Berat (Kg)</label>
+                                    <div class="relative">
+                                        <input type="number" id="calc-weight" oninput="calculateCuan()" min="1" value="1" class="w-full bg-white/5 border-white/10 rounded-2xl px-6 py-5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 font-black">
+                                        <span class="absolute right-6 top-1/2 -translate-y-1/2 text-[10px] font-black text-slate-500 uppercase tracking-widest">Kg</span>
+                                    </div>
+                                </div>
                             </div>
+                            <div class="pt-8 border-t border-white/10">
+                                <span class="text-[10px] text-slate-500 font-black uppercase tracking-[0.3em] block mb-2">Total Tabungan</span>
+                                <div class="flex items-baseline gap-2 text-emerald-400">
+                                    <span class="text-2xl font-black opacity-50">Rp</span>
+                                    <span id="calc-total" class="text-5xl font-black tracking-tighter">0</span>
+                                </div>
+                                <input type="hidden" id="calc-price" value="0">
+                            </div>
+                            <a href="{{ Route::has('register') ? route('register') : '#' }}" class="w-full bg-emerald-500 hover:bg-emerald-400 text-white font-black py-6 rounded-2xl shadow-xl shadow-emerald-500/20 transition-all text-[10px] uppercase tracking-[0.2em] flex items-center justify-center gap-3 active:scale-95">
+                                <i class="fas fa-calendar-check"></i>
+                                <span>Mulai Menabung</span>
+                            </a>
                         </div>
-                        <div class="pt-4 border-t border-slate-100 space-y-1">
-                            <span class="text-xs text-slate-400 font-bold block">TOTAL ESTIMASI TABUNGAN</span>
-                            <div class="flex items-baseline gap-1 text-amber-600">
-                                <span class="text-lg font-extrabold">Rp</span>
-                                <span id="calc-total" class="text-3xl font-extrabold tracking-tight">0</span>
-                            </div>
-                        </div>
-                        <a href="{{ Route::has('register') ? route('register') : '#' }}" id="calc-cta" class="w-full bg-green-600 hover:bg-green-700 text-white font-extrabold py-4 rounded-xl shadow-lg shadow-green-600/10 transition-all text-xs flex items-center justify-center gap-2">
-                            <i class="fas fa-calendar-check"></i>
-                            <span>Simpan & Buat Pengajuan</span>
-                        </a>
                     </div>
                 </div>
             </div>
@@ -551,8 +572,8 @@
                     <h5 class="font-extrabold text-white text-sm mb-4">Kontak Resmi</h5>
                     <ul class="space-y-2 text-xs text-slate-400">
                         <li><i class="fas fa-envelope text-green-500 mr-2"></i> admin@cuanin.id</li>
-                        <li><i class="fas fa-phone text-green-500 mr-2"></i> +62 812-3456-7890</li>
-                        <li><i class="fas fa-map-marker-alt text-green-500 mr-2"></i> Adiwerna, Kabupaten Tegal, Jawa Tengah</li>
+                        <li><i class="fas fa-phone text-green-500 mr-2"></i> +62 812-5929-0343</li>
+                        <li><i class="fas fa-map-marker-alt text-green-500 mr-2"></i> Keputih, Kec. Sukolilo, Surabaya, Jawa Timur</li>
                     </ul>
                 </div>
                 <div class="space-y-3">
@@ -598,22 +619,35 @@
 
         function filterTrashTable() {
             const val = document.getElementById('trash-search').value.toLowerCase();
+            // Desktop
             document.querySelectorAll('#trash-table tbody tr').forEach(row => {
-                const name = row.querySelector('td span.font-bold')?.innerText.toLowerCase() || '';
+                const name = row.querySelector('td span.font-black')?.innerText.toLowerCase() || '';
                 row.classList.toggle('hidden', !name.includes(val));
+            });
+            // Mobile
+            document.querySelectorAll('#trash-list-mobile > div').forEach(card => {
+                const name = card.querySelector('h4')?.innerText.toLowerCase() || '';
+                card.classList.toggle('hidden', !name.includes(val));
             });
         }
 
         function filterCategory(cat, btn) {
             document.querySelectorAll('.category-btn').forEach(b => {
-                b.classList.remove('active-cat', 'bg-green-600', 'text-white');
-                b.classList.add('bg-slate-100', 'text-slate-700');
+                b.classList.remove('active-cat', 'bg-slate-900', 'text-white');
+                b.classList.add('bg-white', 'text-slate-500', 'border-slate-100');
             });
-            btn.classList.add('active-cat', 'bg-green-600', 'text-white');
-            btn.classList.remove('bg-slate-100', 'text-slate-700');
+            btn.classList.add('active-cat', 'bg-slate-900', 'text-white');
+            btn.classList.remove('bg-white', 'text-slate-500', 'border-slate-100');
+            
+            // Desktop
             document.querySelectorAll('#trash-table tbody tr').forEach(row => {
                 const rowCat = row.getAttribute('data-category');
                 row.classList.toggle('hidden', cat !== 'All' && rowCat !== cat);
+            });
+            // Mobile
+            document.querySelectorAll('#trash-list-mobile > div').forEach(card => {
+                const cardCat = card.getAttribute('data-category');
+                card.classList.toggle('hidden', cat !== 'All' && cardCat !== cat);
             });
         }
 

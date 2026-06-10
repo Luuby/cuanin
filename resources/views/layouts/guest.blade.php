@@ -96,24 +96,35 @@
         </div>
 
         <!-- PANEL KANAN — Form Area -->
-        <div class="flex-1 flex flex-col justify-center items-center p-6 sm:p-10 overflow-y-auto scrollbar-thin">
+        <div class="flex-1 flex flex-col justify-center items-center p-6 sm:p-10 overflow-y-auto scrollbar-thin relative">
+            <!-- Decorative Background Elements for Right Panel -->
+            <div class="absolute top-0 right-0 w-64 h-64 bg-green-50/50 rounded-full blur-3xl -z-10"></div>
+            <div class="absolute bottom-0 left-0 w-64 h-64 bg-slate-100/50 rounded-full blur-3xl -z-10"></div>
+
             <!-- Mobile Logo -->
-            <div class="lg:hidden mb-8">
-                <a href="/" class="flex flex-col items-center gap-2">
-                    <div class="w-12 h-12 rounded-xl bg-green-600 flex items-center justify-center text-white shadow-lg shadow-green-600/30">
-                        <i class="fas fa-recycle text-2xl"></i>
+            <div class="lg:hidden mb-12 transform hover:scale-105 transition-transform duration-500">
+                <a href="/" class="flex flex-col items-center gap-4">
+                    <div class="w-16 h-16 rounded-[2rem] bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center text-white shadow-2xl shadow-green-600/30 ring-4 ring-white">
+                        <i class="fas fa-recycle text-3xl"></i>
                     </div>
-                    <span class="text-xl font-extrabold text-slate-900 tracking-tight">Cuanin</span>
+                    <div class="text-center">
+                        <span class="text-3xl font-black text-slate-900 tracking-tight">Cuanin</span>
+                        <span class="block text-[9px] text-green-600 font-black uppercase tracking-[0.3em] mt-1">Digital Bank Sampah</span>
+                    </div>
                 </a>
             </div>
 
-            <div class="w-full max-w-md">
-                {{ $slot }}
+            <div class="w-full max-w-[440px] px-2 sm:px-0">
+                <div class="bg-white/80 backdrop-blur-3xl border border-white/50 rounded-[2.5rem] sm:rounded-[3rem] p-7 sm:p-10 shadow-[0_30px_70px_rgba(0,0,0,0.06)] ring-1 ring-slate-900/5 relative overflow-hidden">
+                    <!-- Subtle Inner Shadow for Depth -->
+                    <div class="absolute inset-0 border border-white/20 rounded-[inherit] pointer-events-none"></div>
+                    {{ $slot }}
+                </div>
             </div>
 
-            <p class="mt-10 text-center text-xs text-slate-400 font-medium">
-                <a href="/" class="hover:text-green-600 transition-colors inline-flex items-center gap-1">
-                    <i class="fas fa-arrow-left text-[10px]"></i> Kembali ke Beranda
+            <p class="mt-12 text-center">
+                <a href="/" class="text-[11px] font-black uppercase tracking-widest text-slate-400 hover:text-green-600 transition-all flex items-center justify-center gap-2 group">
+                    <i class="fas fa-arrow-left transition-transform group-hover:-translate-x-1"></i> Kembali ke Beranda
                 </a>
             </p>
         </div>

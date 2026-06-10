@@ -1,209 +1,222 @@
+<x-app-layout>
     <x-slot name="header">
-        <h2 class="font-bold text-2xl text-gray-800 tracking-tight">
-            {{ __('Nasabah Area') }}
-        </h2>
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">User Dashboard</p>
+                <h2 class="font-extrabold text-2xl text-slate-900 tracking-tight">Nasabah Area</h2>
+            </div>
+        </div>
     </x-slot>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8" x-data="{ showWD: false }">
-        <!-- Balance Widget -->
-        <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-[2rem] shadow-xl shadow-green-100 p-8 text-white relative overflow-hidden group">
-            <div class="relative z-10">
-                <p class="text-green-100 text-[10px] font-black uppercase tracking-widest mb-2">Saldo Aktif Nasabah</p>
-                <div class="flex items-end gap-2 mb-8">
-                    <h3 class="text-4xl font-black tracking-tight">Rp {{ number_format($saldo->saldo_aktif ?? 0, 0, ',', '.') }}</h3>
-                </div>
-                <button @click="showWD = true" class="w-full bg-white text-green-600 hover:bg-green-50 transition-all py-4 rounded-2xl font-black text-sm shadow-lg active:scale-95">
-                    Tarik Cuan Sekarang
-                </button>
-            </div>
-            <div class="absolute -right-6 -bottom-6 text-white/10 group-hover:scale-110 transition-transform duration-700">
-                <svg class="w-40 h-40" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.97 0-1.8 1.39-3.06 3.11-3.39V4h2.67v1.94c1.62.31 2.68 1.46 2.89 2.98h-1.93c-.15-.93-.85-1.57-2.47-1.57-1.43 0-2.13.73-2.13 1.57 0 .54.31 1.28 2.42 1.83 2.54.66 4.41 1.55 4.41 4.24 0 1.9-1.31 3.25-3.11 3.63z"/></svg>
-            </div>
-        </div>
-
-        <!-- Info Card -->
-        <div class="md:col-span-2 bg-white/40 backdrop-blur-md border border-white/60 rounded-[2rem] p-8 flex flex-col justify-center shadow-2xl shadow-gray-100">
-            <h3 class="text-2xl font-black text-gray-800 mb-2 tracking-tight">👋 Halo, {{ auth()->user()->name }}!</h3>
-            <p class="text-gray-500 font-bold leading-relaxed">Terima kasih telah berkontribusi menjaga lingkungan. Terus setorkan sampahmu dan kumpulkan cuan untuk masa depan yang lebih hijau!</p>
-            <div class="mt-6 flex gap-4">
-                <div class="px-4 py-2 bg-green-50 rounded-full text-[10px] font-black text-green-600 uppercase tracking-widest">Environment Agent</div>
-                <div class="px-4 py-2 bg-blue-50 rounded-full text-[10px] font-black text-blue-600 uppercase tracking-widest">Top Contributor</div>
-            </div>
-        </div>
-
-        <!-- Form Columns -->
-        <div class="lg:col-span-1 space-y-8">
-            <!-- Booking Form -->
-            <div class="bg-white rounded-[2rem] shadow-xl shadow-gray-100 border border-gray-100 p-8">
-                <h3 class="text-xl font-black text-gray-800 mb-6 flex items-center">
-                    <span class="p-2 bg-green-100 rounded-lg mr-3">🚛</span> Booking Jemput
-                </h3>
-                <form action="{{ route('user.booking.store') }}" method="POST" class="space-y-4">
-                    @csrf
-                    <div>
-                        <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5 block">Kategori Sampah</label>
-                        <select name="id_sampah" class="w-full rounded-2xl border-gray-100 focus:ring-4 focus:ring-green-100 focus:border-green-500 font-bold text-sm py-3 transition-all">
-                            @foreach($jenisSampah as $sampah)
-                                <option value="{{ $sampah->id_sampah }}">{{ $sampah->nama_sampah }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div>
-                        <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5 block text-xs">Estimasi Berat (Kg)</label>
-                        <input type="number" step="0.1" name="berat_estimasi" class="w-full rounded-2xl border-gray-100 focus:ring-4 focus:ring-green-100 focus:border-green-500 font-bold text-sm py-3 transition-all" placeholder="0.0">
-                    </div>
-                    <div>
-                        <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5 block text-xs">Tanggal Penjemputan</label>
-                        <input type="date" name="tanggal_jemput" class="w-full rounded-2xl border-gray-100 focus:ring-4 focus:ring-green-100 focus:border-green-500 font-bold text-sm py-3 transition-all">
-                    </div>
-                    <button type="submit" class="w-full bg-gray-900 hover:bg-black text-white font-black py-4 rounded-2xl transition-all shadow-xl shadow-gray-200 active:scale-95">
-                        Pesan Sekarang
-                    </button>
-                </form>
-            </div>
-
-            <!-- Profile Widget -->
-            <div class="bg-gray-900 rounded-[2rem] p-8 text-white relative overflow-hidden group">
+    <div class="space-y-10">
+        <!-- Premium Summary Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Card Total Cuan -->
+            <div class="relative group overflow-hidden bg-gradient-to-br from-indigo-500 to-violet-600 rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-7 text-white shadow-2xl shadow-indigo-200/50 transition-all hover:scale-[1.02] duration-500">
+                <div class="absolute -right-10 -top-10 w-40 h-40 bg-white/10 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-700"></div>
                 <div class="relative z-10">
-                    <h3 class="text-lg font-black mb-4">Lengkapi Profil</h3>
-                    <form action="{{ route('user.profile.update-extra') }}" method="POST" class="space-y-4">
-                        @csrf
-                        <input type="text" name="no_hp" value="{{ auth()->user()->no_hp }}" placeholder="No. WhatsApp" class="w-full bg-white/10 border-white/10 rounded-xl text-sm font-bold text-white placeholder-white/50 focus:ring-green-500">
-                        <textarea name="alamat" rows="2" placeholder="Alamat Lengkap" class="w-full bg-white/10 border-white/10 rounded-xl text-sm font-bold text-white placeholder-white/50 focus:ring-green-500">{{ auth()->user()->alamat }}</textarea>
-                        <button type="submit" class="w-full bg-green-500 hover:bg-green-400 py-3 rounded-xl font-black text-xs transition-all tracking-widest uppercase">Update</button>
-                    </form>
+                    <div class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center mb-5 shadow-inner">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <p class="text-[10px] font-black text-indigo-100 uppercase tracking-[0.2em] opacity-80">Total Tabungan</p>
+                    <h3 class="text-3xl font-black mt-1 tracking-tight">Rp {{ number_format($totalCuan ?? 0, 0, ',', '.') }}</h3>
+                    <div class="mt-4 flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 bg-white/20 backdrop-blur-sm rounded-lg text-[9px] font-black uppercase tracking-wider">Terakumulasi</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Total Penarikan -->
+            <div class="relative group overflow-hidden bg-gradient-to-br from-rose-500 to-pink-600 rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-7 text-white shadow-2xl shadow-rose-200/50 transition-all hover:scale-[1.02] duration-500">
+                <div class="absolute -right-10 -top-10 w-40 h-40 bg-white/10 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-700"></div>
+                <div class="relative z-10">
+                    <div class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center mb-5 shadow-inner">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    </div>
+                    <p class="text-[10px] font-black text-rose-100 uppercase tracking-[0.2em] opacity-80">Total Penarikan</p>
+                    <h3 class="text-3xl font-black mt-1 tracking-tight">Rp {{ number_format($totalWd ?? 0, 0, ',', '.') }}</h3>
+                    <div class="mt-4 flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 bg-white/20 backdrop-blur-sm rounded-lg text-[9px] font-black uppercase tracking-wider">Berjalan</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Saldo Aktif -->
+            <div class="relative group overflow-hidden bg-gradient-to-br from-emerald-500 to-teal-600 rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-7 text-white shadow-2xl shadow-emerald-200/50 transition-all hover:scale-[1.02] duration-500">
+                <div class="absolute -right-10 -top-10 w-40 h-40 bg-white/10 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-700"></div>
+                <div class="relative z-10 text-right">
+                    <div class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center mb-5 shadow-inner ml-auto">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <p class="text-[10px] font-black text-emerald-100 uppercase tracking-[0.2em] opacity-80">Saldo Aktif</p>
+                    <h3 class="text-3xl font-black mt-1 tracking-tight">Rp {{ number_format($saldo->saldo_aktif ?? 0, 0, ',', '.') }}</h3>
+                    <div class="mt-4 flex flex-col items-end gap-2">
+                        <a href="{{ route('user.withdrawal') }}" class="px-3 py-1 bg-white text-emerald-600 rounded-lg text-[9px] font-black uppercase tracking-widest flex items-center gap-1.5 hover:bg-emerald-50 transition-colors">
+                            Tarik Sekarang
+                            <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- History Tables -->
-        <div class="lg:col-span-2 space-y-8">
-            <div class="bg-white rounded-[2rem] shadow-xl shadow-gray-100 border border-gray-100 overflow-hidden">
-                <div class="p-8 border-b border-gray-100 flex items-center justify-between">
-                    <h3 class="text-xl font-black text-gray-800 uppercase tracking-tight">Riwayat Penjemputan</h3>
-                    <span class="text-[10px] font-black bg-gray-100 px-3 py-1 rounded-full text-gray-500 uppercase tracking-widest">Recent Activity</span>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <!-- Welcome Card -->
+            <div class="lg:col-span-8 bg-white/70 backdrop-blur-xl border border-slate-100 rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-10 flex flex-col justify-center shadow-2xl shadow-slate-200/50 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-emerald-50 rounded-full blur-3xl opacity-50 -mr-20 -mt-20"></div>
+                <div class="relative z-10 text-center sm:text-left">
+                    <h3 class="text-2xl sm:text-3xl font-black text-slate-900 mb-4 tracking-tight flex items-center justify-center sm:justify-start gap-3">
+                        👋 Halo, {{ auth()->user()->getFirstName() ?? auth()->user()->name }}!
+                    </h3>
+                    <p class="text-slate-500 font-bold text-base sm:text-lg leading-relaxed max-w-2xl">Terima kasih telah berkontribusi menjaga lingkungan. Terus setorkan sampahmu dan kumpulkan cuan!</p>
+                    <div class="mt-8 flex flex-col sm:flex-row flex-wrap gap-4">
+                        <a href="{{ route('user.booking') }}" class="w-full sm:w-auto px-8 py-4 bg-slate-900 hover:bg-black text-white rounded-2xl text-xs font-black uppercase tracking-widest transition-all active:scale-95 shadow-xl shadow-slate-200 flex items-center justify-center gap-3 group">
+                             <span>Setor Sampah</span>
+                             <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </a>
+                        <a href="{{ route('user.history') }}" class="w-full sm:w-auto px-8 py-4 bg-white/50 backdrop-blur-md hover:bg-white text-slate-900 border border-slate-200 rounded-2xl text-xs font-black uppercase tracking-widest transition-all active:scale-95 flex items-center justify-center gap-3">
+                            <span>Buka Riwayat</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </a>
+                    </div>
                 </div>
-                <div class="overflow-x-auto">
-                    <table class="w-full">
-                        <thead class="bg-gray-50/50">
-                            <tr>
-                                <th class="px-8 py-4 text-left text-[10px] font-black text-gray-400 uppercase tracking-widest">Tanggal</th>
-                                <th class="px-8 py-4 text-left text-[10px] font-black text-gray-400 uppercase tracking-widest">Status</th>
-                                <th class="px-8 py-4 text-right text-[10px] font-black text-gray-400 uppercase tracking-widest">Estimasi</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-gray-100">
-                            @forelse($riwayatPenjemputan as $history)
-                                <tr class="hover:bg-gray-50/50 transition-colors">
-                                    <td class="px-8 py-5 text-sm font-bold text-gray-700">{{ \Carbon\Carbon::parse($history->tanggal_jemput)->format('d M Y') }}</td>
-                                    <td class="px-8 py-5">
-                                        <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-tighter
-                                            @if($history->status == 'Menunggu') bg-yellow-100 text-yellow-700 @endif
-                                            @if($history->status == 'Diproses') bg-blue-100 text-blue-700 @endif
-                                            @if($history->status == 'Selesai') bg-green-100 text-green-700 @endif
-                                            @if($history->status == 'Batal') bg-red-100 text-red-700 @endif
-                                        ">
+            </div>
+
+            <!-- Eco Impact Card (New Highlight) -->
+            <div class="lg:col-span-4 bg-emerald-600 rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-10 text-white relative overflow-hidden group shadow-2xl shadow-emerald-500/30">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-white rounded-full blur-3xl opacity-20 -mr-10 -mt-10"></div>
+                <div class="relative z-10 h-full flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-inner">🌱</div>
+                        <h3 class="text-xl font-black mb-4 uppercase tracking-tight">Eco Impact</h3>
+                        <p class="text-emerald-50/80 font-bold text-sm leading-relaxed">Kontribusimu telah menyelamatkan lingkungan dari tumpukan sampah yang merusak ekosistem.</p>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-white/10">
+                        <p class="text-[10px] font-black uppercase tracking-widest text-emerald-200 mb-1">Status Keanggotaan</p>
+                        <p class="text-sm font-black text-white">Nasabah Aktif Premium</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 items-start">
+            <!-- Left: Quick Info -->
+            <div class="space-y-10">
+                <div class="bg-slate-900 rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-10 text-white relative overflow-hidden group shadow-2xl shadow-slate-900/40">
+                    <div class="absolute top-0 left-0 w-32 h-32 bg-emerald-500 rounded-full blur-3xl opacity-20 -ml-10 -mt-10"></div>
+                    <div class="relative z-10">
+                        <h3 class="text-xl font-black mb-6 uppercase tracking-tight">Profil Saya</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-xl">📱</div>
+                                <div>
+                                    <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest">WhatsApp</p>
+                                    <p class="text-sm font-bold">{{ auth()->user()->no_hp ?? 'Belum diatur' }}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-xl">🏠</div>
+                                <div>
+                                    <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Alamat</p>
+                                    <p class="text-sm font-bold truncate max-w-[150px]">{{ auth()->user()->alamat ?? 'Belum diatur' }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="{{ route('user.profile') }}" class="mt-10 w-full inline-flex items-center justify-center bg-white/10 hover:bg-white/20 text-white py-4 rounded-2xl font-black text-[10px] transition-all tracking-[0.2em] uppercase border border-white/10 group">
+                            Kelola Profil
+                            <svg class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-emerald-50 rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-8 border border-emerald-100 hidden sm:block">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-10 h-10 bg-white rounded-xl shadow-sm flex items-center justify-center text-xl">🌱</div>
+                        <h4 class="font-black text-emerald-900 uppercase text-xs tracking-widest">Eco Impact</h4>
+                    </div>
+                    <p class="text-emerald-700/80 font-bold text-sm leading-relaxed">Setiap 1kg sampah yang kamu setorkan membantu mengurangi emisi karbon sebanyak 2.5kg CO2e.</p>
+                </div>
+            </div>
+
+            <!-- Right: Recent Activity -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-3xl sm:rounded-[2.5rem] shadow-2xl shadow-slate-200/50 border border-slate-100 overflow-hidden">
+                    <div class="p-6 sm:p-10 border-b border-slate-50 flex items-center justify-between bg-slate-50/30">
+                        <h3 class="text-lg sm:text-xl font-black text-slate-800 uppercase tracking-tight">Aktivitas Terakhir</h3>
+                        <a href="{{ route('user.history') }}" class="text-[10px] font-black text-emerald-600 uppercase tracking-[0.2em] hover:underline">Lihat Semua</a>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <!-- Desktop Table -->
+                        <table class="hidden sm:table w-full">
+                            <tbody class="divide-y divide-slate-50">
+                                @forelse($recentAktivitas as $history)
+                                    <tr class="hover:bg-slate-50/80 transition-all group">
+                                        <td class="px-10 py-8">
+                                            <div class="flex items-center gap-4">
+                                                <div class="w-12 h-12 rounded-2xl bg-slate-50 flex items-center justify-center text-xl group-hover:bg-emerald-50 group-hover:text-emerald-500 transition-colors">🚛</div>
+                                                <div>
+                                                    <p class="text-sm font-black text-slate-800 tracking-tight">Penjemputan Sampah</p>
+                                                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{{ \Carbon\Carbon::parse($history->tanggal_jemput)->format('d M Y') }}</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-10 py-8">
+                                            <span class="px-4 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest inline-block
+                                                @if($history->status == 'Menunggu') bg-amber-100 text-amber-700 @endif
+                                                @if($history->status == 'Diproses') bg-sky-100 text-sky-700 @endif
+                                                @if($history->status == 'Selesai') bg-emerald-100 text-emerald-700 @endif
+                                                @if($history->status == 'Batal') bg-rose-100 text-rose-700 @endif
+                                            ">
+                                                {{ $history->status }}
+                                            </span>
+                                        </td>
+                                        <td class="px-10 py-8 text-right font-black text-slate-800 tabular-nums whitespace-nowrap">
+                                            <span class="text-slate-400 font-bold mr-1">{{ $history->transaksi->first()->berat_estimasi ?? '-' }}</span> kg
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td class="px-10 py-20 text-center text-slate-400 font-bold italic tracking-tight">Belum ada aktivitas terbaru.</td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+
+                        <!-- Mobile Card List -->
+                        <div class="block sm:hidden divide-y divide-slate-50">
+                            @forelse($recentAktivitas as $history)
+                                <div class="p-6 space-y-4 active:bg-slate-50 transition-colors">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-lg">🚛</div>
+                                            <div>
+                                                <p class="text-xs font-black text-slate-800 tracking-tight">Penjemputan</p>
+                                                <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">{{ \Carbon\Carbon::parse($history->tanggal_jemput)->format('d M Y') }}</p>
+                                            </div>
+                                        </div>
+                                        <span class="px-2.5 py-1 rounded-lg text-[8px] font-black uppercase tracking-widest
+                                            @if($history->status == 'Menunggu') bg-amber-50 text-amber-600 @endif
+                                            @if($history->status == 'Diproses') bg-sky-50 text-sky-600 @endif
+                                            @if($history->status == 'Selesai') bg-emerald-50 text-emerald-600 @endif
+                                            @if($history->status == 'Batal') bg-rose-50 text-rose-600 @endif">
                                             {{ $history->status }}
                                         </span>
-                                    </td>
-                                    <td class="px-8 py-5 text-right font-black text-gray-800">{{ $history->transaksi->first()->berat_estimasi ?? '-' }} kg</td>
-                                </tr>
+                                    </div>
+                                    <div class="flex items-center justify-between bg-slate-50/50 p-4 rounded-2xl border border-slate-100/50">
+                                        <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Estimasi Berat</span>
+                                        <span class="text-xs font-black text-slate-900 tracking-tight">{{ $history->transaksi->first()->berat_estimasi ?? '-' }} <span class="text-slate-400">kg</span></span>
+                                    </div>
+                                </div>
                             @empty
-                                <tr>
-                                    <td colspan="3" class="px-8 py-10 text-center text-gray-400 font-bold italic">Belum ada booking.</td>
-                                </tr>
+                                <div class="p-10 text-center text-slate-400 font-bold italic tracking-tight">Belum ada aktivitas terbaru.</div>
                             @endforelse
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-[2rem] shadow-xl shadow-gray-100 border border-gray-100 overflow-hidden" x-data="{ showProofModal: false, currentProof: '' }">
-                <div class="p-8 border-b border-gray-100">
-                    <h3 class="text-xl font-black text-gray-800 uppercase tracking-tight">Riwayat Penarikan Saldo</h3>
-                </div>
-                <div class="overflow-x-auto">
-                    <table class="w-full">
-                        <thead class="bg-gray-50/50">
-                            <tr>
-                                <th class="px-8 py-4 text-left text-[10px] font-black text-gray-400 uppercase tracking-widest">Nominal</th>
-                                <th class="px-8 py-4 text-left text-[10px] font-black text-gray-400 uppercase tracking-widest">Status</th>
-                                <th class="px-8 py-4 text-right text-[10px] font-black text-gray-400 uppercase tracking-widest">Bukti</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-gray-100">
-                            @forelse($riwayatPenarikan as $wd)
-                                <tr class="hover:bg-gray-50/50 transition-colors font-bold">
-                                    <td class="px-8 py-5 text-green-600">Rp {{ number_format($wd->nominal, 0, ',', '.') }}</td>
-                                    <td class="px-8 py-5">
-                                        <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-tighter
-                                            @if($wd->status == 'Pending') bg-yellow-100 text-yellow-700 @endif
-                                            @if($wd->status == 'Selesai') bg-green-100 text-green-700 @endif
-                                            @if($wd->status == 'Ditolak') bg-red-100 text-red-700 @endif">
-                                            {{ $wd->status }}
-                                        </span>
-                                    </td>
-                                    <td class="px-8 py-5 text-right">
-                                        @if($wd->bukti_transfer)
-                                            <button @click="currentProof = '{{ asset('storage/' . $wd->bukti_transfer) }}'; showProofModal = true" class="bg-gray-100 hover:bg-gray-200 px-4 py-2 rounded-xl text-xs font-black transition-all">Lihat Resi</button>
-                                        @else
-                                            <span class="text-gray-300">-</span>
-                                        @endif
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="3" class="px-8 py-10 text-center text-gray-400 font-bold italic">Belum ada penarikan.</td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
-                </div>
-
-                <!-- Proof Modal (Simplified UI) -->
-                <div x-show="showProofModal" class="fixed inset-0 z-[70] flex items-center justify-center bg-gray-900/80 backdrop-blur-md px-4" x-cloak>
-                    <div class="bg-white rounded-[2.5rem] shadow-2xl max-w-lg w-full p-6 border border-white relative">
-                        <button @click="showProofModal = false" class="absolute -top-4 -right-4 bg-red-500 text-white w-10 h-10 rounded-full shadow-lg font-bold text-2xl flex items-center justify-center pointer shadow-red-200">&times;</button>
-                        <h3 class="font-black text-center text-gray-800 uppercase tracking-widest mb-6">Bukti Transfer Resmi</h3>
-                        <img :src="currentProof" class="w-full h-auto rounded-[1.5rem] shadow-inner mb-2 border-4 border-gray-50">
-                        <p class="text-[10px] text-center text-gray-400 font-black uppercase tracking-tighter">Cuanin Digital Systems • Verified Transaction</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- WD Modal Container -->
-        <div x-show="showWD" class="fixed inset-0 z-[70] flex items-center justify-center bg-gray-900/60 backdrop-blur-lg px-4" x-cloak>
-            <div class="bg-white rounded-[2.5rem] shadow-2xl max-w-md w-full p-10 border border-white transform transition-all overflow-hidden relative">
-                <div class="flex justify-between items-center mb-8">
-                    <h3 class="text-2xl font-black text-gray-800 tracking-tight">Tarik Cuan 💸</h3>
-                    <button @click="showWD = false" class="text-gray-400 hover:text-gray-600 text-2xl font-bold">&times;</button>
-                </div>
-                <form action="{{ route('user.withdrawal.store') }}" method="POST" class="space-y-6">
-                    @csrf
-                    <div>
-                        <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 block">Nominal Penarikan</label>
-                        <input type="number" name="nominal" min="10000" max="{{ $saldo->saldo_aktif ?? 0 }}" class="w-full bg-gray-50 border-gray-100 rounded-2xl py-4 font-black text-green-600 text-xl focus:ring-4 focus:ring-green-100 transition-all px-6" required placeholder="Min Rp 10.000">
-                    </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 block">Metode</label>
-                            <input type="text" name="metode_pembayaran" placeholder="E-Wallet/Bank" class="w-full bg-gray-50 border-gray-100 rounded-2xl py-3 text-sm font-bold focus:ring-green-100 transition-all px-4" required>
-                        </div>
-                        <div>
-                            <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 block">No. Rekening</label>
-                            <input type="text" name="nomor_rekening" class="w-full bg-gray-50 border-gray-100 rounded-2xl py-3 text-sm font-bold focus:ring-green-100 transition-all px-4" required>
-                        </div>
-                    </div>
-                    <div>
-                        <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 block">Atas Nama</label>
-                        <input type="text" name="atas_nama" class="w-full bg-gray-50 border-gray-100 rounded-2xl py-3 text-sm font-bold focus:ring-green-100 transition-all px-4" required>
-                    </div>
-                    <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-black py-4 rounded-2xl transition-all shadow-xl shadow-green-100 active:scale-95">
-                        Ajukan Sekarang
-                    </button>
-                </form>
-            </div>
-        </div>
+    </div>
+</x-app-layout>
     </div>
 
